@@ -36,7 +36,7 @@ export default function Layout() {
         tabBarInactiveTintColor: "#3F2963",
         tabBarStyle: {
           borderTopWidth: 0,
-          backgroundColor: "#161921",
+          backgroundColor: "black",
           height: 100,
           paddingBottom: 5,
           paddingTop: 5,
