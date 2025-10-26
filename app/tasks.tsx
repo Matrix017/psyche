@@ -10,11 +10,15 @@ import {
   Alert,
   Platform,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import * as Notifications from "expo-notifications";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { MoreVertical, Trash2, Bell } from "lucide-react-native";
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { LinearGradient } from "expo-linear-gradient";
+import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
+
+
 
 // Define task type
 interface Task {
@@ -123,10 +127,27 @@ export default function TasksList() {
       )}
     </View>
   );
+const { top, bottom } = useSafeAreaInsets();
 
   return (
-    <SafeAreaView className="flex-1 bg-[#0d1117] p-4">
-      <Button title="Add Task" onPress={() => setModalVisible(true)} />
+   
+   <LinearGradient  
+   colors={[  '#9715FA','#3F2963','#1E2028']}
+       style={{flex:1,  paddingTop: top, paddingBottom: bottom ,}}
+       >
+     
+
+      <Text style={{ fontFamily: "jura" }} className="text-white text-4xl">
+        Tasks
+      </Text>
+
+
+      <Pressable
+        onPress={() => setModalVisible(true)}
+        className="w-20 h-20 flex justify-center items-center p-0 absolute z-10 bottom-10 right-10 bg-[#3F2963] active:bg-[#9715FA] rounded-md"
+      >
+        <FontAwesome6 name="add" size={20} color="white" />
+      </Pressable>
       <FlatList
         data={tasks}
         keyExtractor={(item) => item.id.toString()}
@@ -176,6 +197,6 @@ export default function TasksList() {
           </View>
         </View>
       </Modal>
-    </SafeAreaView>
+    </LinearGradient>
   );
 }

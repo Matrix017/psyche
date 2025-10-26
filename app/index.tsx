@@ -12,6 +12,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { formatDistanceToNow } from "date-fns";
 import { MoreVertical, Edit3, Trash2 } from "lucide-react-native";
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
+import {LinearGradient} from 'expo-linear-gradient';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // Define the Note interface for the data structure
 interface NoteInterface {
@@ -97,9 +99,17 @@ export default function NotesList() {
     setEditingNote(null);
     setShowModal(false);
   };
-
-  return (
-    <SafeAreaView className="flex-1 bg-[#0d1117] p-4">
+const { top, bottom } = useSafeAreaInsets();
+/*  this is the start of the page function throught the return */  
+return (
+    
+   
+    
+    <LinearGradient  
+   colors={[  '#9715FA','#3F2963','#1E2028']}
+    style={{flex:1,  paddingTop: top, paddingBottom: bottom ,}}
+    >
+    
       <Text style={{ fontFamily: "jura" }} className="text-white text-4xl">
         Notes
       </Text>
@@ -225,6 +235,9 @@ export default function NotesList() {
           </View>
         </View>
       </Modal>
-    </SafeAreaView>
+       </LinearGradient>
+  
+
+   
   );
 }
