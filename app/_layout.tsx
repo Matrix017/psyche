@@ -7,11 +7,14 @@ import "../assets/fonts/jura-Regular.ttf"
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import Entypo from '@expo/vector-icons/Entypo';
+import {BoardsProvider} from "./context/BoardContext";  
 
 
 export default function Layout() {
  
-   const [loaded, error] = useFonts({
+    
+    
+    const [loaded, error] = useFonts({
     'jura': require('../assets/fonts/jura-Regular.ttf'),
   });
 
@@ -28,6 +31,7 @@ export default function Layout() {
  
   return (
     
+  <BoardsProvider> 
 
     <Tabs
       screenOptions={{
@@ -37,9 +41,17 @@ export default function Layout() {
         tabBarStyle: {
           borderTopWidth: 0,
           backgroundColor: "black",
-          height: 100,
-          paddingBottom: 5,
-          paddingTop: 5,
+          marginHorizontal:10,
+          position:"absolute",
+          bottom:20,
+          borderRadius:50,
+          flex:1,
+          justifyContent:"center",
+          alignItems:"center",
+          alignContent:"center",
+           overflow: 'hidden'
+
+
         },
         tabBarLabelStyle: {
           fontSize: 12,
@@ -49,10 +61,11 @@ export default function Layout() {
       <Tabs.Screen name="index"  options={{tabBarLabel:"notes",tabBarIcon:({size, color})=> (<MaterialIcons name="notes" size={size} color={color} /> )}}   ></Tabs.Screen>
       <Tabs.Screen name="boards"  options={{tabBarLabel:"boards",tabBarIcon:({size, color})=> (<Entypo name="images" size={size} color={color} />)}}  ></Tabs.Screen>
       <Tabs.Screen name="tasks"  options={{ tabBarLabel:"tasks"   ,tabBarIcon:({size, color})=> (<FontAwesome5 name="tasks" size={size} color={color} />)}} ></Tabs.Screen>
-
+      <Tabs.Screen name="[id]" options={{href:null}}></Tabs.Screen>
 
      </Tabs>  
      
-    
-    );
+    </BoardsProvider>
+    )
+    ;
 }   

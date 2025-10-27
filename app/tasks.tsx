@@ -144,7 +144,7 @@ const { top, bottom } = useSafeAreaInsets();
 
       <Pressable
         onPress={() => setModalVisible(true)}
-        className="w-20 h-20 flex justify-center items-center p-0 absolute z-10 bottom-10 right-10 bg-[#3F2963] active:bg-[#9715FA] rounded-md"
+        className="w-20 h-20 flex justify-center items-center p-0 absolute z-10 bottom-28 right-10 bg-[#3F2963] active:bg-[#9715FA] rounded-md"
       >
         <FontAwesome6 name="add" size={20} color="white" />
       </Pressable>
